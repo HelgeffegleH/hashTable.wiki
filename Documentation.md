@@ -2,7 +2,7 @@
 
 	ht := new hashTable([size:=23])
 
-* `size`, specify the desired size of the hash table. The actual size will be greater or equal to `size`. The table's size is automatically expanded as needed.
+* `size`, specify the desired size of the hash table. The actual size will be greater or equal to `size`. The table's size is automatically expanded as needed. In the following `ht` referes to a created hash table.
 
 ### Add a key/value pair
 
@@ -77,13 +77,14 @@ There is no way to loop through a hash table in any meaningful order. The pairs 
 You cannot use ahk's built-in  `for`-loop to loop the hash table. Instead, you call the method `forEach`,
 
 ```autohotkey
-[ret:=] forEach(callbackFn[, uParams:=0])
+[ret:=] forEach(callbackFn [, uParams:=0])
 ```
 
 * `callbackFn`, a function name, `func` or `boundFunc` object, or a function pointer. This function will be called for each key/value pair in the hash table. See below.
 * `uParams`, a pointer which will be passed to `callbackFn`. Intended to pass parameters if `callbackFn` is a function pointer.
+* `ret`, return value, one of the following, `0` if the loop was terminated early, `1` if the loop completed, `-2` if the loop was terminated after removing a key/value pair.
 
-About the callback function, `callbackFn`. If the callback funtion is not a function pointer it should be defined as,
+__About the callback function__, `callbackFn`. If the callback funtion is **not** a function pointer it should be defined as,
 
 ```autohotkey
 myFunc([key,value,hash,uParams]){
@@ -97,3 +98,62 @@ where `hash` is the hash code for `key` and the return value `r` determines how 
 * `r := -1`, remove this key/value pair and proceed with the next pair.
 * `r := -2`, remove this key/value pair and break the loop.
 
+Note that if the callback function is a `boundFunc`, `myFunc` should be defined as,
+
+```autohotkey
+myFunc(boundParam1,...,boundParamN [, key,value,hash,uParams])
+```
+
+The callback function is defined in `c` as,
+
+```c
+typedef int __cdecl (*callbackFn)(unsigned short*,unsigned short*,unsigned int,unsigned int,void*);
+```
+
+Hence, if you pass a function pointer to `forEach()` it must adhere to that definition. Example, `fPtr := registerCallback("myFunc", "cdecl Fast")`. `Fast` option if ok. Then, 
+
+```autohotkey
+myFunc(key,value,cbid,hash,uParams){
+	return r
+}
+```
+where, `key` and `value` are pointers. To retrieve the strings, use, eg `thisKey:=strGet(key+0)`. `cbid` is the callback id. It is used for internal use, it is incremented by one, at every call to `forEach`.
+
+
+### Looping by value
+Instead of looping through all key/value pairs, you can visit only those key/value pairs which has a specific value. 
+
+```autohotkey
+[ret:=] forEachVal(value, callbackFn [, uParams:=0])
+```
+
+* `value`, the value to consider.
+* `callbackFn`, same as for `forEach`, except it is only called for key/value pairs which has a value equal to that specified by `value`.
+* `uParams`, same as for `forEach`.
+* `ret`, same as for `forEach`.
+
+The search for value is linear.
+
+
+## Misc methods.
+
+### Getting the number of key/value pairs.
+
+	count := ht.count()
+
+* `count`, the number of key/value pairs in the hash table.
+
+
+### Getting the length of the hash table
+
+	length := ht.length()
+
+* `length`, the lemgth of the hash table. That is the number of hash codes available. The hash codes are `0,...,length-1`.
+
+### Set / Get the max load
+
+The max load defines the maximum number of key/value pairs in the hash table before the table needs to be rehashed. // CONTINUE HERE
+
+	maxLoad := ht.getMaxLoad()
+
+* `maxLoad`, double, the max load of the hash table.
