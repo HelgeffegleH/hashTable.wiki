@@ -53,16 +53,47 @@ The search is linear.
 ### Add multiple key/value pairs in one call
 Similar to **AHK's** [`strSplit`](https://lexikos.github.io/v2/docs/commands/StrSplit.htm "Visit ahk docs") and [`object([key1,val1,...,keyN,valN])`](https://lexikos.github.io/v2/docs/Objects.htm#Usage_Associative_Arrays "Visit ahk docs"),
 
-	ht.split(keys,values,del:="`n",isByref:=false)
+```autohotkey
+ht.splitAdd(keys,values,del:="`n", constVal:=false,isByref:=false)
+```
 
 * `keys`, a `del` delimited string of keys to add. Each `key` in `keys` must have a corresponing `value` in `values`
-* `values`, a `del` delimited string of values to add. 
+* `values`, a `del` delimited string of values to add. If `constVal` is true, `values` is considered a single value, see `constVal`.
 * `del`, as string or number of any length, defining the delimiter in `keys` and `values`. Default is a line break ``"`n"``. 
+* `constVal`, specify true if all `keys` should be associated with the same value, that is the parameter `values`.
 * `isByref`, specify true if `keys` and `values` are passed by address. Default is false.
 
 ### Example
 
-	keys:="a|b|cd"
-	values:="1|2|34"
-	ht.split(&keys, &values, "|", true)	; Omit the &-operator if, isByref:=false
-	msgbox(ht["a"] " " ht["b"] " " ht["c"])	; 1 2 34
+```autohotkey
+keys:="a|b|cd"
+values:="1|2|34"
+ht.splitAdd(&keys, &values, "|", false, true)	; Omit the &-operator if, isByref:=false
+msgbox(ht["a"] " " ht["b"] " " ht["c"])	; 1 2 34
+```
+
+### Looping the hash table
+There is no way to loop through a hash table in any meaningful order. The pairs will be visited in a seemingly random order.
+You cannot use ahk's built-in  `for`-loop to loop the hash table. Instead, you call the method `forEach`,
+
+```autohotkey
+[ret:=] forEach(callbackFn[, uParams:=0])
+```
+
+* `callbackFn`, a function name, `func` or `boundFunc` object, or a function pointer. This function will be called for each key/value pair in the hash table. See below.
+* `uParams`, a pointer which will be passed to `callbackFn`. Intended to pass parameters if `callbackFn` is a function pointer.
+
+About the callback function, `callbackFn`. If the callback funtion is not a function pointer it should be defined as,
+
+```autohotkey
+myFunc([key,value,hash,uParams]){
+	return r
+}
+```
+where `hash` is the hash code for `key` and the return value `r` determines how the loop should proceed,
+
+* `r := 1`, proceed with the next key/value pair .
+* `r := 0`, break the loop.
+* `r := -1`, remove this key/value pair and proceed with the next pair.
+* `r := -2`, remove this key/value pair and break the loop.
+
