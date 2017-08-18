@@ -1,4 +1,4 @@
-### Basic key/value methods.
+## Basic key/value methods.
 
 [Docs](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#create-a-new-hash-table)
 
@@ -13,7 +13,7 @@ key := ht.valGetKey(value)	; Find a key associated with a value
 ht.splitAdd(keys, values [,del:="`n", constVal:=false,isByref:=false]) ; Add multiple key/value pairs in one call
 ```
 
-### Looping
+## Looping
 
 [Docs](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#looping-the-hash-table)
 
@@ -22,7 +22,7 @@ ht.splitAdd(keys, values [,del:="`n", constVal:=false,isByref:=false]) ; Add mul
 [ret:=] forEachVal(value, callbackFn [, uParams:=0])	; Looping by value
 ```
 
-### Misc
+## Misc
 
 [Docs](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#misc-methods)
 
@@ -34,7 +34,7 @@ maxLoad := ht.getMaxLoad() 			; Get the maximum load
 [prevLength := ] ht.rehash([newLength:=0])	; Rehashing the table
 ```
 
-### Viewing and printing the table
+## Viewing and printing the table
 
 [Docs](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#viewing-and-printing-the-table)
 
