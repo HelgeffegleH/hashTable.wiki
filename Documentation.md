@@ -1,4 +1,4 @@
-# Create a new hash table
+## Create a new hash table
 
 	ht := new hashTable([size:=23])
 
@@ -58,10 +58,12 @@ ht.splitAdd(keys, values [,del:="`n", constVal:=false,isByref:=false])
 ```
 
 * `keys`, a `del` delimited string of keys to add. Each `key` in `keys` must have a corresponing `value` in `values`
-* `values`, a `del` delimited string of values to add. If `constVal` is true, `values` is considered a single value, see `constVal`.
+* `values`, a `del` delimited string of values to add. If `constVal` is `true`, `values` is considered to be a single value to be used for every key in `keys`, see `constVal`.
 * `del`, as string or number of any length, defining the delimiter in `keys` and `values`. Default is a line break ``"`n"``. 
-* `constVal`, specify true if all `keys` should be associated with the same value, that is the parameter `values`.
-* `isByref`, specify true if `keys` and `values` are passed by address. Default is false.
+* `constVal`, specify `true`  if all `keys` should be associated with the same value, that is the parameter `values`.
+* `isByref`, specify `true` if `keys` and `values` are passed by address. Default is `false`.
+
+Note, in contrast to `strSplit` and `object`, `splitAdd` can be called multiple time to add new key/value pairs to the same table.
 
 ### Example
 
@@ -152,21 +154,74 @@ The search for value is linear.
 
 ### Set / Get the maximum load
 
-The maximum load defines the maximum number of key/value pairs in the hash table before the table needs expand its length and be rehashed. The hash table is rehashed if `count>maxLoad*length`
+The maximum load defines the maximum number of key/value pairs in the hash table before the table needs expand its length and be rehashed. The hash table is rehashed if `count > maxLoad * length`.
 
 	maxLoad := ht.getMaxLoad()
 
 * `maxLoad`, double, the current maximum load of the hash table.
 
-	[prevLoad := ] ht.setMaxLoad(newMaxLoad)
+```autohotkey
+[prevLoad := ] ht.setMaxLoad(newMaxLoad)
+```
 
 * `newMaxLoad`, double, the new maximum load of the hash table.
 * `prevLoad`, double, return, the previous maximum load of the hash table.
 
 ### Rehashing the table
+
 The table is automatically expanded as needed, see the above paragraph. However, it is never automatically scaled down. Whenever desired, you can rehash the table, either expand or scale down by calling,
 
 	[prevLength := ] ht.rehash([newLength:=0])
 
 * `newLength`, the desired new length of the table, if omitted (or `0`), a new length is automatically choosen such that the hash table is half way from reaching its maximum load.
 * `prevLength`, return, the previous length of the hash table.
+
+### Convert the hash table to a string
+
+There are three methods for converting the table data to a string,
+
+	str := ht.toString([del1:="`t=`t",del2:="`n"])
+
+* `del1`, key/value delimiter, the delimiter between a key and its value.
+* `del2`, pair delimiter, the delimiter between two pairs.
+* `str`, string, a delimited list of the key/value pairs in the table. 
+
+Example output, default delimiters
+
+	keyX	=	valX
+	keyY	=	valY
+	; ...
+
+To only print the keys,
+```autohotkey
+str := ht.keysToString(del:="`n")
+```
+* `del`, key delimiter, the delimiter between two keys.
+* `str`, string, a delimited list of the keys in the table. 
+
+To only print the values,
+```autohotkey
+str := ht.valsToString(del:="`n")
+```
+* `del`, value delimiter, the delimiter between two values.
+* `str`, string, a delimited list of the values in the table. 
+
+### View the table in a TreeView
+
+Open a `gui` window with a tree view, where each key/value pair is listed under their respective hash code. The script waits for the window to close before proceeding.
+
+	ht.toTree([opt:=""])
+
+* `opt`, gui control options for the `TreeView`.
+
+__Note: The `toTree` method is not available in the `v1` version.__
+
+### Show table data in a msgbox
+Shows the values of the hash tables `tableData` struct, see `hash.h`
+
+```autohotkey
+[str :=] printTableData([show:=true])
+```
+
+* `show`, if true the table data is printed in a `msgbox`. If `false`, the msgbox is not shown.
+* `str`, return, a string containing the table data.
