@@ -74,7 +74,7 @@ ht.splitAdd(&keys, &values, "|", false, true)	; Omit the &-operator if, isByref:
 msgbox(ht["a"] " " ht["b"] " " ht["c"])	; 1 2 34
 ```
 
-### Looping the hash table
+## Looping the hash table
 There is no way to loop through a hash table in any meaningful order. The pairs will be visited in a seemingly random order.
 You cannot use ahk's built-in  `for`-loop to loop the hash table. Instead, you call the method `forEach`,
 
@@ -176,7 +176,7 @@ The table is automatically expanded as needed, see the above paragraph. However,
 * `newLength`, the desired new length of the table, if omitted (or `0`), a new length is automatically choosen such that the hash table is half way from reaching its maximum load.
 * `prevLength`, return, the previous length of the hash table.
 
-### Convert the hash table to a string
+## Viewing and printing the table
 
 There are three methods for converting the table data to a string,
 
