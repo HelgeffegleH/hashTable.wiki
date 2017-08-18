@@ -54,7 +54,7 @@ The search is linear.
 Similar to **AHK's** [`strSplit`](https://lexikos.github.io/v2/docs/commands/StrSplit.htm "Visit ahk docs") and [`object([key1,val1,...,keyN,valN])`](https://lexikos.github.io/v2/docs/Objects.htm#Usage_Associative_Arrays "Visit ahk docs"),
 
 ```autohotkey
-ht.splitAdd(keys,values,del:="`n", constVal:=false,isByref:=false)
+ht.splitAdd(keys, values [,del:="`n", constVal:=false,isByref:=false])
 ```
 
 * `keys`, a `del` delimited string of keys to add. Each `key` in `keys` must have a corresponing `value` in `values`
@@ -87,7 +87,7 @@ You cannot use ahk's built-in  `for`-loop to loop the hash table. Instead, you c
 __About the callback function__, `callbackFn`. If the callback funtion is **not** a function pointer it should be defined as,
 
 ```autohotkey
-myFunc([key,value,hash,uParams]){
+myFunc([key, value, hash, uParams]){
 	return r
 }
 ```
@@ -101,19 +101,19 @@ where `hash` is the hash code for `key` and the return value `r` determines how 
 Note that if the callback function is a `boundFunc`, `myFunc` should be defined as,
 
 ```autohotkey
-myFunc(boundParam1,...,boundParamN [, key,value,hash,uParams])
+myFunc(boundParam1,...,boundParamN [, key, value, hash, uParams])
 ```
 
 The callback function is defined in `c` as,
 
 ```c
-typedef int __cdecl (*callbackFn)(unsigned short*,unsigned short*,unsigned int,unsigned int,void*);
+typedef int __cdecl (*callbackFn)(unsigned short*, unsigned short*, unsigned int, nsigned int, void*);
 ```
 
-Hence, if you pass a function pointer to `forEach()` it must adhere to that definition. Example, `fPtr := registerCallback("myFunc", "cdecl Fast")`. `Fast` option if ok. Then, 
+Hence, if you pass a function pointer to `forEach()` it must adhere to that definition. Example for a script function, `fPtr := registerCallback("myFunc", "cdecl Fast")`. `Fast` option if ok. Then, 
 
 ```autohotkey
-myFunc(key,value,cbid,hash,uParams){
+myFunc([key, value, cbid, hash, uParams]){
 	return r
 }
 ```
@@ -150,10 +150,23 @@ The search for value is linear.
 
 * `length`, the lemgth of the hash table. That is the number of hash codes available. The hash codes are `0,...,length-1`.
 
-### Set / Get the max load
+### Set / Get the maximum load
 
-The max load defines the maximum number of key/value pairs in the hash table before the table needs to be rehashed. // CONTINUE HERE
+The maximum load defines the maximum number of key/value pairs in the hash table before the table needs expand its length and be rehashed. The hash table is rehashed if `count>maxLoad*length`
 
 	maxLoad := ht.getMaxLoad()
 
-* `maxLoad`, double, the max load of the hash table.
+* `maxLoad`, double, the current maximum load of the hash table.
+
+	[prevLoad := ] ht.setMaxLoad(newMaxLoad)
+
+* `newMaxLoad`, double, the new maximum load of the hash table.
+* `prevLoad`, double, return, the previous maximum load of the hash table.
+
+### Rehashing the table
+The table is automatically expanded as needed, see the above paragraph. However, it is never automatically scaled down. Whenever desired, you can rehash the table, either expand or scale down by calling,
+
+	[prevLength := ] ht.rehash([newLength:=0])
+
+* `newLength`, the desired new length of the table, if omitted (or `0`), a new length is automatically choosen such that the hash table is half way from reaching its maximum load.
+* `prevLength`, return, the previous length of the hash table.
