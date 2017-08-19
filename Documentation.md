@@ -1,6 +1,8 @@
 ## Create a new hash table
 
-	ht := new hashTable([size:=23])
+```autohotkey
+ht := new hashTable([size:=23])
+```
 
 * `size`, specify the desired size of the hash table. The actual size will be greater or equal to `size`. The table's size is automatically expanded as needed. In the following `ht` referes to a created hash table.
 
@@ -63,7 +65,7 @@ ht.splitAdd(keys, values [,del:="`n", constVal:=false,isByref:=false])
 * `constVal`, specify `true`  if all `keys` should be associated with the same value, that is the parameter `values`.
 * `isByref`, specify `true` if `keys` and `values` are passed by address. Default is `false`.
 
-Note, in contrast to `strSplit` and `object`, `splitAdd` can be called multiple time to add new key/value pairs to the same table.
+Note, in contrast to `strSplit` and `object`, `splitAdd` can be called multiple times to add new key/value pairs to the same table.
 
 ### Example
 
@@ -76,7 +78,7 @@ msgbox(ht["a"] " " ht["b"] " " ht["c"])	; 1 2 34
 
 ## Looping the hash table
 There is no way to loop through a hash table in any meaningful order. The pairs will be visited in a seemingly random order.
-You cannot use ahk's built-in  `for`-loop to loop the hash table. Instead, you call the method `forEach`,
+You cannot use ahk's built-in  `for`-loop to loop the hash table. Instead, you call the method `forEach`. 
 
 ```autohotkey
 [ret:=] forEach(callbackFn [, uParams:=0])
@@ -136,21 +138,23 @@ Instead of looping through all key/value pairs, you can visit only those key/val
 
 The search for value is linear.
 
+__Note:__ It is not safe to add or remove key/value pairs and then return a negative value from the callback function. The implementation supports nested loops, however,  is is not safe to return a negative value from a nested loop. This might change.
 
 ## Misc methods.
+
+### Cloning a hash table
+
+```autohotkey
+newHt := ht.clone()
+```
+
+* `newHt`, return, a new hash table which have identical key/value pairs, length and maxLoad as `ht`. Changing `ht` after it has been cloned does not affect `newHt`. 
 
 ### Getting the number of key/value pairs.
 
 	count := ht.count()
 
 * `count`, the number of key/value pairs in the hash table.
-
-
-### Getting the length of the hash table
-
-	length := ht.length()
-
-* `length`, the lemgth of the hash table. That is the number of hash codes available. The hash codes are `0,...,length-1`.
 
 ### Set / Get the maximum load
 
@@ -167,7 +171,13 @@ The maximum load defines the maximum number of key/value pairs in the hash table
 * `newMaxLoad`, double, the new maximum load of the hash table.
 * `prevLoad`, double, return, the previous maximum load of the hash table.
 
-### Rehashing the table
+### Getting the length of the hash table
+
+	length := ht.length()
+
+* `length`, the lemgth of the hash table. That is the number of hash codes available. The hash codes are `0,...,length-1`.
+
+### Rehashing the hash table (setting the length)
 
 The table is automatically expanded as needed, see the above paragraph. However, it is never automatically scaled down. Whenever desired, you can rehash the table, either expand or scale down by calling,
 
