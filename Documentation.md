@@ -4,7 +4,9 @@
 ht := new hashTable([size:=23])
 ```
 
-* `size`, specify the desired size of the hash table. The actual size will be greater or equal to `size`. The table's size is automatically expanded as needed. In the following `ht` referes to a created hash table.
+* `size`, specify the desired size of the hash table. The actual size will be greater or equal to `size`. The table's size is automatically expanded as needed. 
+
+In the following `ht` referes to a created hash table.
 
 ### Add a key/value pair
 
