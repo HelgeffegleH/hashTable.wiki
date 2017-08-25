@@ -77,68 +77,68 @@ msgbox(ht["a"] " " ht["b"] " " ht["c"])	; 1 2 34
 ```
 
 ## Looping the hash table
-There is no way to loop through a hash table in any meaningful order. The pairs will be visited in a seemingly random order.
+There is no way to loop through (_traverse_) a hash table in any meaningful order. The pairs will be visited in a seemingly random order. In addition, the order will no preserved after rehashing (_expanding_).
 You cannot use ahk's built-in  `for`-loop to loop the hash table. Instead, you call the method `forEach`. 
 
 ```autohotkey
-[ret:=] forEach(callbackFn [, uParams:=0])
+[ret:=] forEach(calloutFn [, uParams:=0])
 ```
 
-* `callbackFn`, a function name, `func` or `boundFunc` object, or a function pointer. This function will be called for each key/value pair in the hash table. See below.
-* `uParams`, a pointer which will be passed to `callbackFn`. Intended to pass parameters if `callbackFn` is a function pointer.
+* `calloutFn`, a function name, `func` or `boundFunc` object, or a function pointer. This function will be called for each key/value pair in the hash table. See below.
+* `uParams`, a pointer which will be passed to `calloutFn`. Intended to pass parameters if `calloutFn` is a function pointer.
 * `ret`, return value, one of the following, `0` if the loop was terminated early, `1` if the loop completed, `-2` if the loop was terminated after removing a key/value pair.
 
-__About the callback function__, `callbackFn`. If the callback funtion is **not** a function pointer it should be defined as,
+__About the callout function__, `calloutFn`. If the callout funtion is **not** a function pointer it should be defined as,
 
 ```autohotkey
-myFunc([key, value, hash, uParams]){
+myFunc([key, value, ind, hash, uParams]){
 	return r
 }
 ```
-where `hash` is the hash code for `key` and the return value `r` determines how the loop should proceed,
+where `ind` is the iteration index, `0,...,`[`count`](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#getting-the-number-of-keyvalue-pairs "See count below")`- 1`. `hash` is the hash code for `key` and the return value `r` determines how the loop should proceed,
 
 * `r := 1`, proceed with the next key/value pair .
 * `r := 0`, break the loop.
 * `r := -1`, remove this key/value pair and proceed with the next pair.
 * `r := -2`, remove this key/value pair and break the loop.
 
-Note that if the callback function is a `boundFunc`, `myFunc` should be defined as,
+Note that if the callout function is a `boundFunc`, `myFunc` should be defined as,
 
 ```autohotkey
-myFunc(boundParam1,...,boundParamN [, key, value, hash, uParams])
+myFunc(boundParam1,...,boundParamN [, key, value, ind, hash, uParams])
 ```
 
-The callback function is defined in `c` as,
+The callout function is defined in `c` as,
 
 ```c
-typedef int __cdecl (*callbackFn)(unsigned short*, unsigned short*, unsigned int, nsigned int, void*);
+typedef int __cdecl (*calloutFn)(unsigned short*,unsigned short*,unsigned int,unsigned int,unsigned int,void*);
 ```
 
 Hence, if you pass a function pointer to `forEach()` it must adhere to that definition. Example for a script function, `fPtr := registerCallback("myFunc", "cdecl Fast")`. `Fast` option if ok. Then, 
 
 ```autohotkey
-myFunc([key, value, cbid, hash, uParams]){
+myFunc([key, value, ind, cbid, hash, uParams]){
 	return r
 }
 ```
-where, `key` and `value` are pointers. To retrieve the strings, use, eg `thisKey:=strGet(key+0)`. `cbid` is the callback id. It is used for internal use, it is incremented by one, at every call to `forEach`.
+where, `key` and `value` are pointers. To retrieve the strings, use, eg `thisKey:=strGet(key)`. `cbid` is for internal use, it is incremented by one, at every call to `forEach`.
 
 
 ### Looping by value
 Instead of looping through all key/value pairs, you can visit only those key/value pairs which has a specific value. 
 
 ```autohotkey
-[ret:=] forEachVal(value, callbackFn [, uParams:=0])
+[ret:=] forEachVal(value, calloutFn [, uParams:=0])
 ```
 
 * `value`, the value to consider.
-* `callbackFn`, same as for `forEach`, except it is only called for key/value pairs which has a value equal to that specified by `value`.
+* `calloutFn`, same as for `forEach`, except it is only called for key/value pairs which has a value equal to that specified by `value`.
 * `uParams`, same as for `forEach`.
 * `ret`, same as for `forEach`.
 
 The search for value is linear.
 
-__Note:__ It is not safe to add or remove key/value pairs and then return a negative value from the callback function. The implementation supports nested loops, however,  is is not safe to return a negative value from a nested loop. This might change.
+__Note:__ It is not safe to add or remove key/value pairs and then return a negative value from the callout function. The implementation supports nested loops, however,  is is not safe to return a negative value from a nested loop. This might change.
 
 ## Misc methods.
 
@@ -175,7 +175,7 @@ The maximum load defines the maximum number of key/value pairs in the hash table
 
 	length := ht.length()
 
-* `length`, the lemgth of the hash table. That is the number of hash codes available. The hash codes are `0,...,length-1`.
+* `length`, the length of the hash table. That is the number of hash codes available. The hash codes are `0,...,length-1`.
 
 ### Rehashing the hash table (setting the length)
 
