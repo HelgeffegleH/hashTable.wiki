@@ -1,4 +1,4 @@
-# Hash table
+## Basic usage
 
 This is a custom associative array which can be used in a similar way as AHK's built-in arrays. Simple example,
 
@@ -8,4 +8,34 @@ ht["key"] := value	; Set
 msgbox(ht["key"])	; Get
 ```
 
-The basis of a hash table is to transform each key to a hash code, which is then mapped to an index in the hash table. The expected time to set, get or remove an item is `O(1)`, independent from the number of key/value pairs in the table.
+## Features, a sample
+
+* Fast insertion and and deletion.
+* Insert from delimited string. See [splitAdd](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#add-multiple-keyvalue-pairs-in-one-call "Visit Hash Table docs")
+* Case sensitive keys.
+* No _forbidden_ keys.
+* [`hasKey`](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#check-if-a-key-is-in-the-table "Visit Hash Table docs") and [`hasVal`](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#check-if-a-value-is-in-the-table "Visit Hash Table docs") methods. 
+* Easy to extend (or modify) with complied functions.
+
+
+## Limitations.
+
+* Very limited testing :-1: 
+* One-dimensional.
+* No object keys.
+* See the [looping section in the docs](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#looping-the-hash-table "Visit Hash Table docs")
+* Due to `DllCall` overhead, smaller hash tables will perform slower than AHK built-in arrays.  A single `get` is likely slower than AHK's built-in arrays unless table / array is very big.
+
+
+## When to use?
+
+
+
+## How does it work?
+
+The basis of a hash table is to transform each key to a hash code, which is then mapped to an index in the hash table. The expected time to set, get or remove an item is `O(1)`, independent from the number of key/value pairs in the table. For more details see [__About the implementation__.](http://)
+
+
+
+
+
