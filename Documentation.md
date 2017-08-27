@@ -1,4 +1,4 @@
-## Docs - TOC
+## Table of contents
 
 * [Basic key/value methods](https://github.com/HelgeffegleH/hashTable/wiki/Documentation/basic-keyvalue-methods)
 	* [Create a new hash table](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#create-a-new-hash-table)
