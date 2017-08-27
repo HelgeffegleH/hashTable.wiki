@@ -13,7 +13,7 @@
 	* [Looping by value](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#looping-by-value)
 * [Misc](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#misc-methods)
 	* [Cloning the hash table](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#cloning-a-hash-table)
-	* [Getting the number of key/value pairs] (https://github.com/HelgeffegleH/hashTable/wiki/Documentation#getting-the-number-of-keyvalue-pairs)
+	* [Getting the number of key/value pairs](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#getting-the-number-of-keyvalue-pairs)
 	* [Set / Get the maximum load](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#set--get-the-maximum-load)
 	* [Getting the length of the hash table](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#getting-the-length-of-the-hash-table)
 	* [Rehashing the hash table (setting the length)](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#rehashing-the-hash-table-setting-the-length)
@@ -27,10 +27,10 @@
 ### Create a new hash table
 
 ```autohotkey
-ht := new hashTable([size:=23])
+ht := new hashTable([length:=23])
 ```
 
-* `size`, specify the desired size of the hash table. The actual size will be greater or equal to `size`. The table's size is automatically expanded as needed. 
+* `length`, specify the desired length of the hash table. The actual length will be greater or equal to `length`. The table's length is automatically expanded as needed.
 
 In the following, `ht` denotes a hash table.
 
