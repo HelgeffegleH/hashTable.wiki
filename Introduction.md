@@ -33,7 +33,7 @@ When you need a large, one-dimensional, dynamic, associative array with case sen
 
 ## How does it work?
 
-The basis of a hash table is to transform each key to a hash code, which is then mapped to an index in the hash table. The expected time to set, get or remove an item is `O(1)`, independent from the number of key/value pairs in the table. For more details see [__About the implementation__.](http://)
+The basis of a hash table is to transform each key to a hash code, which is then mapped to an index in the hash table. The expected time to set, get or remove an item is `O(1)`, that is, preformance is independent of the number of key/value pairs in the table. For more details see [__About the implementation__.](http://)
 
 
 
