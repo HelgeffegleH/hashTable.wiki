@@ -261,7 +261,7 @@ Open a `gui` window with a tree view, where each key/value pair is listed under 
 __Note: The `toTree` method is not available in the `v1` version.__
 
 ### Show table data in a msgbox
-Shows the values of the hash tables `tableData` struct, see `hash.h`
+Shows the values of the hash tables `tableData` struct, see [`hash.h`](https://github.com/HelgeffegleH/hashTable/blob/master/c%20source/hash.h)
 
 ```autohotkey
 [str :=] printTableData([show:=true])
