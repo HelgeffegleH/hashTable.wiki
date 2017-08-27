@@ -1,1 +1,0 @@
-[<sub><sup><sup>top</sub></sup></sup>](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#table-of-contents)
