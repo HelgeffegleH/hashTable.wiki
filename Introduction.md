@@ -14,13 +14,13 @@ msgbox(ht["key"])	; Get
 * Insert from delimited string. See [splitAdd](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#add-multiple-keyvalue-pairs-in-one-call "Visit Hash Table docs")
 * Case sensitive keys.
 * No _forbidden_ keys.
-* [`hasKey`](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#check-if-a-key-is-in-the-table "Visit Hash Table docs") and [`hasVal`](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#check-if-a-value-is-in-the-table "Visit Hash Table docs") methods. 
+* [`hasKey`](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#check-if-a-key-is-in-the-table "Visit Hash Table docs"), [`hasVal`](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#check-if-a-value-is-in-the-table "Visit Hash Table docs") and [`count`](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#getting-the-number-of-keyvalue-pairs "Visit Hash Table docs") methods. 
 * Easy to extend (or modify) with complied functions.
 
 
 ## Limitations.
 
-* Very limited testing :-1: 
+* Very limited testing.
 * One-dimensional.
 * No object keys.
 * See the [looping section in the docs](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#looping-the-hash-table "Visit Hash Table docs")
