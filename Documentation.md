@@ -24,7 +24,7 @@
 
 ## Basic key/value methods.
 
-### Create a new hash table  [<sub><sup><sup>top</sub></sup></sup>](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#table-of-contents)
+### Create a new hash table
 
 ```autohotkey
 ht := new hashTable([length:=23])
@@ -34,14 +34,14 @@ ht := new hashTable([length:=23])
 
 In the following, `ht` denotes a hash table.
 
-### Add a key/value pair [<sub><sup><sup>top</sub></sup></sup>](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#table-of-contents)
+### Add a key/value pair
 
 	ht[key] := value
 
 * `key`, any string or number that will be associated with `value`.
 * `value`, any string or number that will be refered to by `key`.
 
-### Get a value from a key [<sub><sup><sup>top</sub></sup></sup>](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#table-of-contents)
+### Get a value from a key
 	
 	value := ht[key]
 
