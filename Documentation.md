@@ -1,4 +1,30 @@
-## Create a new hash table
+## Table of contents
+
+* [Basic key/value methods](https://github.com/HelgeffegleH/hashTable/wiki/Documentation/basic-keyvalue-methods)
+	* [Create a new hash table](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#create-a-new-hash-table)
+	* [Add a key/value pair](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#add-a-keyvalue-pair)
+	* [Get a value from a key](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#get-a-value-from-a-key)
+	* [Remove a key/value pair](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#remove-a-keyvalue-pair)
+	* [Check if a key is in the table](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#check-if-a-key-is-in-the-table)
+	* [Check if a value is in the table](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#check-if-a-value-is-in-the-table)
+	* [Find a key associated with a value](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#find-a-key-associated-with-a-value)
+	* [Add multiple key/value pairs in one call](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#add-multiple-keyvalue-pairs-in-one-call)
+* [Looping](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#looping-the-hash-table)
+	* [Looping by value](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#looping-by-value)
+* [Misc](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#misc-methods)
+	* [Cloning the hash table](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#cloning-a-hash-table)
+	* [Getting the number of key/value pairs] (https://github.com/HelgeffegleH/hashTable/wiki/Documentation#getting-the-number-of-keyvalue-pairs)
+	* [Set / Get the maximum load](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#set--get-the-maximum-load)
+	* [Getting the length of the hash table](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#getting-the-length-of-the-hash-table)
+	* [Rehashing the hash table (setting the length)](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#rehashing-the-hash-table-setting-the-length)
+* [Viewing and printing the table](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#viewing-and-printing-the-table)
+	* [Converting to string](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#converting-to-string)
+	* [View the table in a TreeView](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#view-the-table-in-a-treeview)
+	* [Show table data in a msgbox](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#show-table-data-in-a-msgbox)
+
+## Basic key/value methods.
+
+### Create a new hash table
 
 ```autohotkey
 ht := new hashTable([size:=23])
@@ -189,6 +215,8 @@ The table is automatically expanded as needed, see the above paragraph. However,
 * `prevLength`, return, the previous length of the hash table.
 
 ## Viewing and printing the table
+
+### Converting to string
 
 There are three methods for converting the table data to a string,
 
