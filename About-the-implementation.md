@@ -23,7 +23,7 @@ struct node {
 };
 ```
 
-and placed in the `nodes` array, at the key's corresponding hash code. All keys with the same hash code form a linked list of nodes (a _bucket_).
+and placed in the `nodes` array, at the key's corresponding hash code (_bucket_). All keys with the same hash code form a linked list of nodes (_chaning_).
 
 ### Hash code
 
