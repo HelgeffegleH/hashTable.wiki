@@ -24,7 +24,7 @@
 
 ## Basic key/value methods.
 
-### Create a new hash table
+### Create a new hash table [:arrow_up_small:](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#table-of-contents)
 
 ```autohotkey
 ht := new hashTable([length:=23])
