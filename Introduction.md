@@ -29,7 +29,7 @@ msgbox(ht["key"])	; Get
 
 ## When to use?
 
-When you want a large, dynamic, associative array with case sensitive keys.
+When you need a large, one-dimensional, dynamic, associative array with case sensitive keys.
 
 ## How does it work?
 
