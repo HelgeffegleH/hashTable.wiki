@@ -216,6 +216,8 @@ The table is automatically expanded as needed, see the above paragraph. However,
 
 ## Viewing and printing the table
 
+These methods are a consequence of debugging.
+
 ### Converting to string
 
 There are three methods for converting the table data to a string,
@@ -245,6 +247,8 @@ str := ht.valsToString(del:="`n")
 ```
 * `del`, value delimiter, the delimiter between two values.
 * `str`, string, a delimited list of the values in the table. 
+
+__Note:__ These methods are not suitable for converting a huge table to a string. 
 
 ### View the table in a TreeView
 
