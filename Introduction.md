@@ -1,6 +1,8 @@
+This is a custom associative array which can be used in a similar way as AHK's built-in arrays.
+
 ## Basic usage
 
-This is a custom associative array which can be used in a similar way as AHK's built-in arrays. Simple example,
+Simple example,
 
 ```autohotkey
 ht := new hashTable	; Create
@@ -22,7 +24,7 @@ msgbox(ht["key"])	; Get
 
 * Very limited testing.
 * One-dimensional.
-* No object keys.
+* No object keys or values. (You can store addresses, eg, `&obj`)
 * See the [looping section in the docs](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#looping-the-hash-table "Visit Hash Table docs")
 * Due to `DllCall` overhead, smaller hash tables will perform slower than AHK built-in arrays.  A single `get` is likely slower than AHK's built-in arrays unless table / array is very big.
 
