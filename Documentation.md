@@ -34,6 +34,14 @@ ht := new hashTable([length:=23])
 
 In the following, `ht` denotes a hash table.
 
+### Destroy the hash table
+
+To free the hash table, simply release the last reference to it,
+
+```autohotkey
+ht := ""
+```
+
 ### Add a key/value pair
 
 	ht[key] := value
