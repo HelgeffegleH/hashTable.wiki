@@ -8,6 +8,7 @@ Simple example,
 ht := new hashTable	; Create
 ht[key] := value	; Set
 value := ht[key]	; Get
+ht := ""		; Destroy
 ```
 
 ## Features, a sample
