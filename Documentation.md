@@ -2,6 +2,7 @@
 
 * [Basic key/value methods](https://github.com/HelgeffegleH/hashTable/wiki/Documentation/basic-keyvalue-methods)
 	* [Create a new hash table](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#create-a-new-hash-table)
+	* [Destroy the hash table](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#destroy-the-hash-table)
 	* [Add a key/value pair](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#add-a-keyvalue-pair)
 	* [Get a value from a key](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#get-a-value-from-a-key)
 	* [Remove a key/value pair](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#remove-a-keyvalue-pair)
