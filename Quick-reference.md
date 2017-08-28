@@ -4,6 +4,7 @@
 
 ```autohotkey
 ht := new hashTable([size:=23])	; Create a new hash table.
+ht := ""			; Destroy the hash table
 ht[key] := value		; Add a key/value pair.
 value := ht[key]		; Get a value from a key.
 bool:= ht.delete(key)		; Remove a key/value pair, true if deleted.
