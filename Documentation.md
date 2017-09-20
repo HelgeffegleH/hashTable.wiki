@@ -10,10 +10,13 @@
 	* [Check if a value is in the table](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#check-if-a-value-is-in-the-table)
 	* [Find a key associated with a value](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#find-a-key-associated-with-a-value)
 	* [Add multiple key/value pairs in one call](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#add-multiple-keyvalue-pairs-in-one-call)
-	* [Copy key/value pairs from one table to another](https://) :new:
-* [Persistent tables](https://) :new: 
-	* [Saving to file](https://)
-	* [Loading from file](https://)
+	* [Copy key/value pairs from one table to another](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#copy-all-keyvalue-pairs-from-one-table-to-another) 
+ :new:
+* [Persistent tables](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#persistent-tables)  :new: 
+
+* [Saving and loading to and from file](https://github.com/HelgeffegleH/hashTable/wiki/Documentation) :new:
+	* [Saving]
+	* [Loading]
 	
 * [Looping](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#looping-the-hash-table)
 	* [Looping by value](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#looping-by-value)
