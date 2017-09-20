@@ -10,6 +10,11 @@
 	* [Check if a value is in the table](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#check-if-a-value-is-in-the-table)
 	* [Find a key associated with a value](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#find-a-key-associated-with-a-value)
 	* [Add multiple key/value pairs in one call](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#add-multiple-keyvalue-pairs-in-one-call)
+	* [Copy key/value pairs from one table to another](https://) :new:
+* [Persistent tables](https://) :new: 
+	* [Saving to file](https://)
+	* [Loading from file](https://)
+	
 * [Looping](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#looping-the-hash-table)
 	* [Looping by value](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#looping-by-value)
 * [Misc](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#misc-methods)
@@ -28,10 +33,11 @@
 ### Create a new hash table
 
 ```autohotkey
-ht := new hashTable([length:=23])
+ht := new hashTable([length:=23, path:=""])
 ```
 
 * `length`, specify the desired length of the hash table. The actual length will be greater or equal to `length`. The table's length is automatically expanded as needed.
+* `path`, the path, including the filename, to where the table will be saved. Path can be full or relative to the working directory.` See [Persistent tables](https://) below.
 
 In the following, `ht` denotes a hash table.
 
@@ -104,14 +110,114 @@ ht.splitAdd(keys, values [,del:="`n", constVal:=false,isByref:=false])
 
 Note, in contrast to `strSplit` and `object`, `splitAdd` can be called multiple times to add new key/value pairs to the same table.
 
-### Example
+### Example 1
+
+The simplest way
 
 ```autohotkey
 keys:="a|b|cd"
 values:="1|2|34"
-ht.splitAdd(&keys, &values, "|", false, true)	; Omit the &-operator if, isByref:=false
-msgbox(ht["a"] " " ht["b"] " " ht["c"])	; 1 2 34
+ht.splitAdd(keys, values, "|")	
+msgbox(ht["a"] " " ht["b"] " " ht["cd"])	; 1 2 34
 ```
+
+### Example 2
+
+If `keys` and `values` are huge, passing them address is more efficient,
+
+```autohotkey
+keys:="a|b|cd"
+values:="1|2|34"
+ht.splitAdd(&keys, &values, "|", constVal:=false, isByref:=true)	; Omit the &-operator if, isByref:=false
+msgbox(ht["a"] " " ht["b"] " " ht["cd"])	; 1 2 34
+```
+
+### Example 3
+
+To make all keys have the same value, specify `constVal:=true`,
+
+```autohotkey
+keys:="a|b|cd"
+value:="1|2"
+ht.splitAdd(keys, value, "|", constVal:=true)	
+msgbox(ht["a"] " " ht["b"] " " ht["cd"])	; 1|2 1|2 1|2
+```
+
+**Note**: In example 3, value can contain the delimiter, but doesn't have to.
+
+### Copy all key/value pairs from one table to another
+
+```autohotkey
+ht.copyFrom(htb)
+```
+
+`htb`, hashTable, the hash table which key/value pairs will be copied and added to `ht`.
+
+## Persistent tables
+
+Persistent tables are automatically saved to file when released (eg on `ht:=""` or `exitApp()`) and loaded back from file on the next script run (or if remade in the same run). You can make your table _persistent_ by specifying a path when creating the table. Example,
+
+```autohotkey
+ht := new hashTable(size, "\myTables\myTable") ; Full path or relative to the working directory (A_WorkingDir)
+```
+
+Tables which were not created as persistent can be made persistent at any time,
+
+```autohotkey
+ht.makePersistent(path)
+```
+
+* `path`, the path, including the filename, to where the table will be saved. Path can be full or relative to the working directory.
+
+A persistent table can be made _not persistent_ by calling,
+
+```autohotkey
+ht.makeNotPersistent()
+```
+
+To delete the table from disk, either manually delete it in your file browser, or call
+
+```autohotkey
+ht.deletePersistentFile()
+```
+
+**Note**: Deleting the persistent file doesn't make the table not persistent, you need to also call `ht.makeNotPersistent()` otherwise the file you deleted will be remade when the table is released.
+
+To check wether a table is persistent, use
+
+```autohotkey
+bool := ht.isPersistent()
+```
+
+* `bool`, return, `true` if the table is persistent, else `false`.
+
+To check if a persistent table was loaded from file on creation, use
+
+```autohotkey
+bool := ht.loadedFromFile()
+```
+
+* `bool`, return, `true` if the table was loaded from file on creation, else `false`.
+
+### Saving the table to file
+Any table, persistent or not, can be saved to file,
+
+```autohotkey
+ht.toFile(path)
+```
+
+* `path`, the path, including the filename, to where the table will be saved. Path can be full or relative to the working directory.
+
+### Loading from file
+Table data saved to file can be added to any hash table,
+
+```autohotkey
+ht.loadFromFile(path)
+```
+
+* `path`, the path, including the filename, to where the table will be saved. Path can be full or relative to the working directory.
+
+**Note**: You can use `loadFromFile()` any number of times on any number of files, at any time, on the same table.
 
 ## Looping the hash table
 There is no way to loop through (_traverse_) a hash table in any meaningful order. The pairs will be visited in a seemingly random order. In addition, the order will no preserved after rehashing (_expanding_).
