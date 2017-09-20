@@ -380,7 +380,7 @@ Open a `gui` window with a tree view, where each key/value pair is listed under 
 
 * `opt`, gui control options for the `TreeView`.
 
-__Note: The `toTree` method is not available in the `v1` version.__ Also, you should avoid using this on a huge table, for example, `10000` key/value pairs is takes a second or two, while `100000` takes a few minutes.
+__Note: The `toTree` method is not available in the `v1` version.__ Also, you should avoid using this on a huge table, for example, `10000` key/value pairs takes about a second or two, while `100000` takes a few minutes.
 
 ### Show table data in a msgbox
 Shows the values of the hash tables `tableData` struct, see [`hash.h`](https://github.com/HelgeffegleH/hashTable/blob/master/c%20source/hash.h)
