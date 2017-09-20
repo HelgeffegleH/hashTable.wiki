@@ -14,9 +14,9 @@
  :new:
 * [Persistent tables](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#persistent-tables)  :new: 
 
-* [Saving and loading to and from file](https://github.com/HelgeffegleH/hashTable/wiki/Documentation) :new:
-	* [Saving]
-	* [Loading]
+* [Saving and loading to and from file](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#saving-and-loading-the-table-to-and-from-file) :new:
+	* [Saving](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#saving)
+	* [Loading](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#loading)
 	
 * [Looping](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#looping-the-hash-table)
 	* [Looping by value](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#looping-by-value)
