@@ -40,7 +40,7 @@ ht := new hashTable([length:=23, path:=""])
 ```
 
 * `length`, specify the desired length of the hash table. The actual length will be greater or equal to `length`. The table's length is automatically expanded as needed.
-* `path`, the path, including the filename, to where the table will be saved. Path can be full or relative to the working directory.` See [Persistent tables](https://) below.
+* `path`, the path, including the filename, to where the table will be saved. Path can be full or relative to the working directory. See [Persistent tables](https://) below.
 
 In the following, `ht` denotes a hash table.
 
