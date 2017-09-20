@@ -202,8 +202,11 @@ bool := ht.loadedFromFile()
 
 * `bool`, return, `true` if the table was loaded from file on creation, else `false`.
 
-### Saving the table to file
+## Saving and loading the table to and from file
+
 Any table, persistent or not, can be saved to file,
+
+## Saving
 
 ```autohotkey
 ht.toFile(path)
@@ -211,7 +214,8 @@ ht.toFile(path)
 
 * `path`, the path, including the filename, to where the table will be saved. Path can be full or relative to the working directory.
 
-### Loading from file
+### Loading
+
 Table data saved to file can be added to any hash table,
 
 ```autohotkey
