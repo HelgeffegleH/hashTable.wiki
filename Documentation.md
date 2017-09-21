@@ -126,7 +126,7 @@ msgbox(ht["a"] " " ht["b"] " " ht["cd"])	; 1 2 34
 
 ### Example 2
 
-If `keys` and `values` are huge, passing them address is more efficient,
+If `keys` and `values` are huge, passing them by address is more efficient,
 
 ```autohotkey
 keys:="a|b|cd"
@@ -154,7 +154,7 @@ msgbox(ht["a"] " " ht["b"] " " ht["cd"])	; 1|2 1|2 1|2
 ht.copyFrom(htb)
 ```
 
-`htb`, hashTable, the hash table which key/value pairs will be copied and added to `ht`.
+`htb`, hashTable, the hash table which key/value pairs will be copied and added to `ht`. `htb` is unaffected by the operation. Equal keys in `ht` and `htb` will get the values of those in `htb`. 
 
 ## Persistent tables
 
