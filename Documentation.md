@@ -19,7 +19,10 @@
 	* [Loading](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#loading)
 	
 * [Looping](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#looping-the-hash-table)
-	* [Looping by value](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#looping-by-value)
+	* [Regular For-loop](https://)
+	* [Advanced](https://)
+		* [Looping function](https://)
+		* [Looping by value](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#looping-by-value)
 * [Misc](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#misc-methods)
 	* [Cloning the hash table](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#cloning-a-hash-table)
 	* [Getting the number of key/value pairs](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#getting-the-number-of-keyvalue-pairs)
@@ -115,7 +118,7 @@ Note, in contrast to `strSplit` and `object`, `splitAdd` can be called multiple 
 
 ### Example 1
 
-The simplest way
+The simplest way,
 
 ```autohotkey
 keys:="a|b|cd"
@@ -227,8 +230,21 @@ ht.loadFromFile(path)
 **Note**: You can use `loadFromFile()` any number of times on any number of files, at any time, on the same table.
 
 ## Looping the hash table
-There is no way to loop through (_traverse_) a hash table in any meaningful order. The pairs will be visited in a seemingly random order. In addition, the order will no preserved after rehashing (_expanding_).
-You cannot use ahk's built-in  `for`-loop to loop the hash table. Instead, you call the method `forEach`. 
+There is no way to loop through (_traverse_) a hash table in any meaningful order. The pairs will be visited in a seemingly random order. In addition, the order will not be preserved after rehashing (_expanding_). The hash tables can be looped via ahk's `for`-loop command or via (advanced) function loop. See below.
+
+### Regular for-loop
+
+You can (:new:) use ahk's built-in `for`-loop to loop the hash table,
+
+```autohotkey
+for key [, value] in ht
+```
+
+When looping the hash table using the regular `for`-loop, this quote from the ahk documentation applies, _Existing key-value pairs may be modified during the loop, but inserting or removing keys may cause some items to be skipped or enumerated multiple times._
+
+### Advanced
+
+In addition to the regular `for`-loop, you can loop the hash table in compiled `c` code via a callout function, which can be a script function,  `func` or `boundfunc` object, or a compiled function of your own for maximum performance.
 
 ```autohotkey
 [ret:=] forEach(calloutFn [, uParams:=0])
@@ -358,14 +374,14 @@ Example output, default delimiters
 
 To only print the keys,
 ```autohotkey
-str := ht.keysToString(del:="`n")
+str := ht.keysToString([del:="`n"])
 ```
 * `del`, key delimiter, the delimiter between two keys.
 * `str`, string, a delimited list of the keys in the table. 
 
 To only print the values,
 ```autohotkey
-str := ht.valsToString(del:="`n")
+str := ht.valsToString([del:="`n"])
 ```
 * `del`, value delimiter, the delimiter between two values.
 * `str`, string, a delimited list of the values in the table. 
