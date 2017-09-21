@@ -232,7 +232,7 @@ ht.loadFromFile(path)
 ## Looping the hash table
 There is no way to loop through (_traverse_) a hash table in any meaningful order. The pairs will be visited in a seemingly random order. In addition, the order will not be preserved after rehashing (_expanding_). The hash tables can be looped via ahk's `for`-loop command or via (advanced) function loop. See below.
 
-### Regular for-loop :new:
+### Regular for-loop
 
 You can use ahk's built-in `for`-loop to loop the hash table,
 
