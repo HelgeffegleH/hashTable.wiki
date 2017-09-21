@@ -19,9 +19,9 @@
 	* [Loading](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#loading)
 	
 * [Looping](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#looping-the-hash-table)
-	* [Regular For-loop](https://)
-	* [Advanced](https://)
-		* [Looping function](https://)
+	* [Regular For-loop](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#regular-for-loop)
+	* [Advanced](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#advanced)
+		* [Looping function](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#advanced)
 		* [Looping by value](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#looping-by-value)
 * [Misc](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#misc-methods)
 	* [Cloning the hash table](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#cloning-a-hash-table)
@@ -232,9 +232,9 @@ ht.loadFromFile(path)
 ## Looping the hash table
 There is no way to loop through (_traverse_) a hash table in any meaningful order. The pairs will be visited in a seemingly random order. In addition, the order will not be preserved after rehashing (_expanding_). The hash tables can be looped via ahk's `for`-loop command or via (advanced) function loop. See below.
 
-### Regular for-loop
+### Regular for-loop :new:
 
-You can (:new:) use ahk's built-in `for`-loop to loop the hash table,
+You can use ahk's built-in `for`-loop to loop the hash table,
 
 ```autohotkey
 for key [, value] in ht
@@ -244,10 +244,12 @@ When looping the hash table using the regular `for`-loop, this quote from the ah
 
 ### Advanced
 
-In addition to the regular `for`-loop, you can loop the hash table in compiled `c` code via a callout function, which can be a script function,  `func` or `boundfunc` object, or a compiled function of your own for maximum performance.
+In addition to the regular `for`-loop, you can loop the hash table in compiled `c` code via a callout function, which can be a script function,  `func` or `boundfunc` object, or a compiled function of your own, for maximum performance.
+
+### Looping function
 
 ```autohotkey
-[ret:=] forEach(calloutFn [, uParams:=0])
+[ret:=] ht.forEach(calloutFn [, uParams:=0])
 ```
 
 * `calloutFn`, a function name, `func` or `boundFunc` object, or a function pointer. This function will be called for each key/value pair in the hash table. See below.
@@ -294,7 +296,7 @@ where, `key` and `value` are pointers. To retrieve the strings, use, eg `thisKey
 Instead of looping through all key/value pairs, you can visit only those key/value pairs which has a specific value. 
 
 ```autohotkey
-[ret:=] forEachVal(value, calloutFn [, uParams:=0])
+[ret:=] ht.forEachVal(value, calloutFn [, uParams:=0])
 ```
 
 * `value`, the value to consider.
