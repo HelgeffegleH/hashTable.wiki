@@ -245,7 +245,7 @@ myFunc([key, value, ind, hash, uParams]){
 	return r
 }
 ```
-where `ind` is the iteration index, `0,...,`[`count`](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#getting-the-number-of-keyvalue-pairs "See count below")`- 1`. `hash` is the hash code for `key` and the return value `r` determines how the loop should proceed,
+where `ind` is the iteration index, `1,...,`[`count`](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#getting-the-number-of-keyvalue-pairs "See count below"). `hash` is the hash code for `key` and the return value `r` determines how the loop should proceed,
 
 * `r := 1`, proceed with the next key/value pair .
 * `r := 0`, break the loop.
