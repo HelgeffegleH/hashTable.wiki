@@ -19,9 +19,9 @@
 	* [Loading](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#loading)
 	
 * [Looping](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#looping-the-hash-table)
-	* [Regular For-loop](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#regular-for-loop)
+	* [Regular For-loop](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#regular-for-loop) :new:
 	* [Advanced](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#advanced)
-		* [Looping function](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#advanced)
+		* [Looping function](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#looping-function)
 		* [Looping by value](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#looping-by-value)
 * [Misc](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#misc-methods)
 	* [Cloning the hash table](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#cloning-a-hash-table)
@@ -291,6 +291,7 @@ myFunc([key, value, ind, cbid, hash, uParams]){
 ```
 where, `key` and `value` are pointers. To retrieve the strings, use, eg `thisKey:=strGet(key)`. `cbid` is for internal use, it is incremented by one, at every call to `forEach`.
 
+**Note** on performance, the fastest way to loop your hash table is via the `forEach()` method using a compiled function, the second fastest is using `registerCallback("scriptFunction","Fast cdecl")`.
 
 ### Looping by value
 Instead of looping through all key/value pairs, you can visit only those key/value pairs which has a specific value. 
