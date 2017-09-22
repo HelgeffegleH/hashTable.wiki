@@ -13,26 +13,26 @@ ht := ""		; Destroy
 
 ## Features, a sample
 
-* Fast insertion and and deletion.
+* Fast insertion and and deletion. (`O(1)`)
 * Insert from delimited string. See [splitAdd](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#add-multiple-keyvalue-pairs-in-one-call "Visit Hash Table docs")
 * Case sensitive keys.
 * No _forbidden_ keys.
-* [`hasKey`](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#check-if-a-key-is-in-the-table "Visit Hash Table docs"), [`hasVal`](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#check-if-a-value-is-in-the-table "Visit Hash Table docs") and [`count`](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#getting-the-number-of-keyvalue-pairs "Visit Hash Table docs") methods. 
+* [`hasKey`](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#check-if-a-key-is-in-the-table "Visit Hash Table docs"), [`hasVal`](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#check-if-a-value-is-in-the-table "Visit Hash Table docs") and [`count`](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#getting-the-number-of-keyvalue-pairs "Visit Hash Table docs") methods.
+* Optionally [persistent](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#persistent-tables), that is, tables can be automatically saved and restored between script runs. :new:
 * Easy to extend (or modify) with complied functions.
 
 
 ## Limitations.
 
-* Very limited testing.
+* Limited testing.
 * One-dimensional.
 * No object keys or values. (You can store addresses, eg, `&obj`)
-* See the [looping](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#looping-the-hash-table "Visit Hash Table docs") section in the docs.
 * Due to `DllCall` overhead, smaller hash tables will perform slower than AHK built-in arrays.  A single `get` is likely slower than AHK's built-in arrays unless table / array is very big.
 
 
 ## When to use?
 
-When you need a large, one-dimensional, dynamic, associative array with case sensitive keys.
+When you need a large, one-dimensional, dynamic, associative array with case sensitive keys. Also when you want to easily keep your data between script runs.
 
 ## How does it work?
 
