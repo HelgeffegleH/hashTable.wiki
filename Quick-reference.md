@@ -3,16 +3,16 @@
 [Docs](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#create-a-new-hash-table)
 
 ```autohotkey
-ht := new hashTable([size:=23])	; Create a new hash table.
-ht := ""			; Destroy the hash table
-ht[key] := value		; Add a key/value pair.
-value := ht[key]		; Get a value from a key.
-bool:= ht.delete(key)		; Remove a key/value pair, true if deleted.
-bool := ht.hasKey(key)		; Check if a key is in the table, true if key is in table.
-bool := ht.hasVal(value)	; Check if a value is in the table, true if value exist in table.
-key := ht.valGetKey(value)	; Find a key associated with a value.
+ht := new hashTable([length:=23])	; Create a new hash table.
+ht := ""				; Destroy the hash table
+ht[key] := value			; Add a key/value pair.
+value := ht[key]			; Get a value from a key.
+bool:= ht.delete(key)			; Remove a key/value pair, true if deleted.
+bool := ht.hasKey(key)			; Check if a key is in the table, true if key is in table.
+bool := ht.hasVal(value)		; Check if a value is in the table, true if value exist in table.
+key := ht.valGetKey(value)		; Find a key associated with a value.
 ht.splitAdd(keys, values [,del:="`n", constVal:=false,isByref:=false]) ; Add multiple key/value pairs in one call.
-ht.copyFrom(htb)		; Copies the key/value pairs from htb to ht.
+ht.copyFrom(htb)			; Copies the key/value pairs from htb to ht.
 ```
 
 ## Persistent tables
@@ -20,12 +20,12 @@ ht.copyFrom(htb)		; Copies the key/value pairs from htb to ht.
 [Docs](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#persistent-tables)
 
 ```autohotkey
-ht := new hashTable(size, path)	; Specify a path when creating a table to make it persistent.
-ht.makePersistent(path)		; Make it persistent later.
-ht.makeNotPersistent()		; Make it not persistent.
-ht.deletePersistentFile()	; Deletes the file of a persistent table.
-bool := ht.isPersistent()	; True if the table is persistent, else false.
-bool := ht.loadedFromFile()	; True if the persistent table was loaded from file.
+ht := new hashTable(length, path)	; Specify a path when creating a table to make it persistent.
+ht.makePersistent(path)			; Make it persistent later.
+ht.makeNotPersistent()			; Make it not persistent.
+ht.deletePersistentFile()		; Deletes the file of a persistent table.
+bool := ht.isPersistent()		; True if the table is persistent, else false.
+bool := ht.loadedFromFile()		; True if the persistent table was loaded from file.
 ```
 
 ## Saving and loading to/from file
