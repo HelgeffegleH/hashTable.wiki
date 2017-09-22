@@ -12,6 +12,29 @@ bool := ht.hasKey(key)		; Check if a key is in the table, true if key is in tabl
 bool := ht.hasVal(value)	; Check if a value is in the table, true if value exist in table.
 key := ht.valGetKey(value)	; Find a key associated with a value.
 ht.splitAdd(keys, values [,del:="`n", constVal:=false,isByref:=false]) ; Add multiple key/value pairs in one call.
+ht.copyFrom(htb)		; Copies the key/value pairs from htb to ht.
+```
+
+## Persistent tables
+
+[Docs](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#persistent-tables)
+
+```autohotkey
+ht := new hashTable(size, path)	; Specify a path when creating a table to make it persistent.
+ht.makePersistent(path)		; Make it persistent later.
+ht.makeNotPersistent()		; Make it not persistent.
+ht.deletePersistentFile()	; Deletes the file of a persistent table.
+bool := ht.isPersistent()	; True if the table is persistent, else false.
+bool := ht.loadedFromFile()	; True if the persistent table was loaded from file.
+```
+
+## Saving and loading to/from file
+
+[Docs](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#saving-and-loading-the-table-to-and-from-file)
+
+```autohotkey
+ht.toFile(path)			; Save the table to the file specified by path.
+ht.loadFromFile(path)		; Loads key/value pairs from file specified by path.
 ```
 
 ## Looping
@@ -19,7 +42,8 @@ ht.splitAdd(keys, values [,del:="`n", constVal:=false,isByref:=false]) ; Add mul
 [Docs](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#looping-the-hash-table)
 
 ```autohotkey
-[ret:=] forEach(calloutFn [, uParams:=0]) 		; Looping the hash table, calloutFn -> myFunc([key, value, hash, uParams]).
+for key [, value ] in ht				; Regular for-loop.
+[ret:=] forEach(calloutFn [, uParams:=0]) 		; Looping the hash table via calloutFunction:  myFunc([key, value, hash, uParams]).
 [ret:=] forEachVal(value, calloutFn [, uParams:=0])	; Looping by value.
 ```
 
@@ -41,9 +65,9 @@ maxLoad := ht.getMaxLoad() 			; Get the maximum load.
 [Docs](https://github.com/HelgeffegleH/hashTable/wiki/Documentation#viewing-and-printing-the-table)
 
 ```autohotkey
-str := ht.toString([del1:="`t=`t",del2:="`n"])	; Convert the hash table to a string.
-str := ht.keysToString(del:="`n")		; Only prints keys.	
-str := ht.valsToString(del:="`n")		; Only prints values.
+str := ht.toString([del1:="`t=`t",del2:="`n"])	; Convert the hash table to a delimited string.
+str := ht.keysToString([del:="`n"])		; Only prints keys.	
+str := ht.valsToString([del:="`n"])		; Only prints values.
 ht.toTree([opt:=""])				; View the table in a TreeView (Only for the v2 version).
 [str :=] printTableData([show:=true])		; Show table data in a msgbox.
 ```
