@@ -161,10 +161,10 @@ ht.copyFrom(htb)
 
 ## Persistent tables
 
-Persistent tables are automatically saved to file when released (eg on `ht:=""` or `exitApp()`) and loaded back from file on the next script run (or if remade in the same run). You can make your table _persistent_ by specifying a path when creating the table. Example,
+Persistent tables are automatically saved to file when released (eg on `ht:=""` or `exitApp()`) and loaded back from file on the next script run (or if remade in the same run). You can make your table persistent by specifying a path when creating the table. Example,
 
 ```autohotkey
-ht := new hashTable(size, "\myTables\myTable") ; Full path or relative to the working directory (A_WorkingDir)
+ht := new hashTable(length, "myTables\myTable") ; Full path or relative to the working directory (A_WorkingDir)
 ```
 
 Tables which were not created as persistent can be made persistent at any time,
