@@ -244,7 +244,7 @@ When looping the hash table using the regular `for`-loop, this quote from the ah
 
 ### Advanced
 
-In addition to the regular `for`-loop, you can loop the hash table in compiled `c` code via a callout function, which can be a script function,  `func` or `boundfunc` object, or a compiled function of your own, for maximum performance.
+In addition to the regular `for`-loop, you can loop the hash table in compiled `c` code via a callout function, which can be a script function,  `func` or `boundfunc` object, or a pointer to a compiled function.
 
 ### Looping function
 
