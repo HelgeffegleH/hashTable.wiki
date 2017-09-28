@@ -205,6 +205,15 @@ bool := ht.loadedFromFile()
 
 * `bool`, return, `true` if the table was loaded from file on creation, else `false`.
 
+A persistent table's path can be retrieved with,
+
+```autohotkey
+path := ht.getPath()
+```
+
+* `path`, the path, including the filename, to where a persistent table will be or has been saved to. Path can be full or relative to the working directory.
+
+
 ## Saving and loading the table to and from file
 
 Any table, persistent or not, can be saved to file,
