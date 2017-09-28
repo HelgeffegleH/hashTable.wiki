@@ -367,7 +367,7 @@ There are three methods for converting the table data to a string,
 
 * `del1`, key/value delimiter, the delimiter between a key and its value.
 * `del2`, pair delimiter, the delimiter between two pairs.
-* `str`, string, a delimited list of the key/value pairs in the table. 
+* `str`, string, a delimited string of the key/value pairs in the table. 
 
 Example output, default delimiters
 
@@ -380,14 +380,14 @@ To only print the keys,
 str := ht.keysToString([del:="`n"])
 ```
 * `del`, key delimiter, the delimiter between two keys.
-* `str`, string, a delimited list of the keys in the table. 
+* `str`, string, a delimited string of the keys in the table. 
 
 To only print the values,
 ```autohotkey
 str := ht.valsToString([del:="`n"])
 ```
 * `del`, value delimiter, the delimiter between two values.
-* `str`, string, a delimited list of the values in the table. 
+* `str`, string, a delimited string of the values in the table. 
 
 __Note:__ These methods are not suitable for converting a huge table to a string. 
 
