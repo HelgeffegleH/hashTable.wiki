@@ -398,7 +398,6 @@ str := ht.valsToString([del:="`n"])
 * `del`, value delimiter, the delimiter between two values.
 * `str`, string, a delimited string of the values in the table. 
 
-__Note:__ These methods are not suitable for converting a huge table to a string. 
 
 ### View the table in a TreeView
 
